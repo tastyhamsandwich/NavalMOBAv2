@@ -1,0 +1,36 @@
+:root {
+}
+
+#TitleContainer {
+    flex-grow: 0;
+    flex-shrink: 0;
+    padding-top: 24px;
+}
+
+#ButtonContainer {
+    flex-grow: 1;
+    justify-content: space-evenly;
+    align-items: center;
+    padding-bottom: 24px;
+}
+
+.title {
+    font-size: 156px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.subtitle {
+}
+
+.button {
+    width: 425px;
+    height: 100px;
+    flex-shrink: 0;
+    font-size: 64px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.button:hover {
+}

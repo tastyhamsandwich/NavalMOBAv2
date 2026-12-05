@@ -1,0 +1,12 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/MainMenuStyleSheet.uss?fileID=7433441132597879392&amp;guid=af8f35a690bcee44d9adb38f2ea3e6ee&amp;type=3#MainMenuStyleSheet"/>
+    <ui:VisualElement name="TitleContainer">
+        <ui:Label text="Main Menu" name="MainMenuLabel" class="title"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="ButtonContainer">
+        <ui:Button text="PLAY" name="PlayGameButton" class="button"/>
+        <ui:Button text="SHIPYARD" name="EnterShipyardButton" class="button"/>
+        <ui:Button text="SETTINGS" name="SettingsButton" class="button"/>
+        <ui:Button text="EXIT" name="ExitButton" class="button"/>
+    </ui:VisualElement>
+</ui:UXML>

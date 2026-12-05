@@ -1,0 +1,7 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/PlayerHPStyleSheet.uss?fileID=7433441132597879392&amp;guid=61361aba784f4c343a52283431937707&amp;type=3#PlayerHPStyleSheet"/>
+    <ui:VisualElement name="HealthBarContainer" class="healthbar-container" style="width: 950px; top: 5px; left: 10px; height: 40px;">
+        <ui:VisualElement name="HealthBar" class="healthbar" style="width: 100%;"/>
+        <ui:Label text="0 / 0" name="lblHealth" class="health" style="-unity-text-align: middle-left; color: rgb(0, 0, 0); align-self: flex-start; width: auto;"/>
+    </ui:VisualElement>
+</ui:UXML>

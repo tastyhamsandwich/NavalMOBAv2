@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/ShipyardStyleSheet.uss?fileID=7433441132597879392&amp;guid=cf64b82aab6f2cc43a51eedc1f788e4c&amp;type=3#ShipyardStyleSheet"/>
+    <ui:VisualElement name="VisualElement" style="flex-grow: 1; bottom: 0; height: 300px; align-content: flex-end; position: absolute; width: 1700px; top: auto;">
+        <ui:ScrollView name="ScrollView"/>
+        <ui:VisualElement style="flex-grow: 1; height: 50px; width: 1700px; position: absolute; flex-direction: row;">
+            <ui:Label text="Ships" style="font-size: 32px; -unity-text-align: lower-left; -unity-text-outline-width: 1px; text-shadow: 0.9px -0.3px 3.1px rgb(0, 0, 0); flex-direction: row; align-items: center; color: rgb(255, 255, 255); -unity-text-outline-color: rgb(0, 0, 0); width: 1300px; padding-right: 27px; margin-right: 23px;"/>
+            <ui:Button text="Button" style="width: 150px; height: 40px; margin-right: 20px; margin-left: 20px;"/>
+            <ui:Button text="Button" style="width: 150px; height: 40px; align-self: flex-start; flex-direction: row; margin-left: 20px; margin-right: 20px;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
