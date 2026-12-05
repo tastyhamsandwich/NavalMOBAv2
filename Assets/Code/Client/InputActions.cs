@@ -241,6 +241,16 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""Automatic FCS Targeting"",
+                    ""type"": ""Button"",
+                    ""id"": ""48735903-f484-4f4f-a3b2-e2e6f27345c8"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -419,6 +429,17 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""action"": ""Select All Weapons"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""764bf095-e083-4358-b2ec-22a80558d2d7"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""Automatic FCS Targeting"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -440,7 +461,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""name"": ""Submit"",
                     ""type"": ""Button"",
                     ""id"": ""7607c7b6-cd76-4816-beef-bd0341cfe950"",
-                    ""expectedControlType"": ""Button"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false,
@@ -1531,6 +1552,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         m_Ship_SelectFrontWeapons = m_Ship.FindAction("Select Front Weapons", throwIfNotFound: true);
         m_Ship_SelectRearWeapons = m_Ship.FindAction("Select Rear Weapons", throwIfNotFound: true);
         m_Ship_SelectAllWeapons = m_Ship.FindAction("Select All Weapons", throwIfNotFound: true);
+        m_Ship_AutomaticFCSTargeting = m_Ship.FindAction("Automatic FCS Targeting", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1654,6 +1676,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Ship_SelectFrontWeapons;
     private readonly InputAction m_Ship_SelectRearWeapons;
     private readonly InputAction m_Ship_SelectAllWeapons;
+    private readonly InputAction m_Ship_AutomaticFCSTargeting;
     /// <summary>
     /// Provides access to input actions defined in input action map "Ship".
     /// </summary>
@@ -1726,6 +1749,10 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @SelectAllWeapons => m_Wrapper.m_Ship_SelectAllWeapons;
         /// <summary>
+        /// Provides access to the underlying input action "Ship/AutomaticFCSTargeting".
+        /// </summary>
+        public InputAction @AutomaticFCSTargeting => m_Wrapper.m_Ship_AutomaticFCSTargeting;
+        /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
         public InputActionMap Get() { return m_Wrapper.m_Ship; }
@@ -1796,6 +1823,9 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
             @SelectAllWeapons.started += instance.OnSelectAllWeapons;
             @SelectAllWeapons.performed += instance.OnSelectAllWeapons;
             @SelectAllWeapons.canceled += instance.OnSelectAllWeapons;
+            @AutomaticFCSTargeting.started += instance.OnAutomaticFCSTargeting;
+            @AutomaticFCSTargeting.performed += instance.OnAutomaticFCSTargeting;
+            @AutomaticFCSTargeting.canceled += instance.OnAutomaticFCSTargeting;
         }
 
         /// <summary>
@@ -1852,6 +1882,9 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
             @SelectAllWeapons.started -= instance.OnSelectAllWeapons;
             @SelectAllWeapons.performed -= instance.OnSelectAllWeapons;
             @SelectAllWeapons.canceled -= instance.OnSelectAllWeapons;
+            @AutomaticFCSTargeting.started -= instance.OnAutomaticFCSTargeting;
+            @AutomaticFCSTargeting.performed -= instance.OnAutomaticFCSTargeting;
+            @AutomaticFCSTargeting.canceled -= instance.OnAutomaticFCSTargeting;
         }
 
         /// <summary>
@@ -2474,6 +2507,13 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnSelectAllWeapons(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Automatic FCS Targeting" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAutomaticFCSTargeting(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

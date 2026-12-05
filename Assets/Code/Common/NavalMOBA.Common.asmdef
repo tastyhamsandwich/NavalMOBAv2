@@ -1,6 +1,6 @@
 {
     "name": "NavalMOBA.Common",
-    "rootNamespace": "",
+    "rootNamespace": "NavalMOBA.Common",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

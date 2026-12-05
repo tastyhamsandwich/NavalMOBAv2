@@ -1,4 +1,6 @@
+// File: Assets/Code/Client/Ship/TurretController.cs
 using NavalMOBA.Common.SODefs;
+using NavalMOBA.Common.Enums;
 using UnityEngine;
 
 namespace NavalMOBA.Client.Ship
@@ -36,6 +38,9 @@ namespace NavalMOBA.Client.Ship
         private float targetTraverseDegrees;
         private float targetElevationDegrees;
 
+        // Tracks which FCS system is currently driving this actuator
+        private FCSMode activeFCSMode = FCSMode.Manual;
+
         public TurretDefinition Definition => definition;
         public GunMountSlot Station => station;
         public string StationName => station != null ? station.SlotName : string.Empty;
@@ -57,6 +62,27 @@ namespace NavalMOBA.Client.Ship
             Mathf.Abs(targetElevationDegrees - elevationDegrees) < 0.05f;
 
         public bool IsInitialized => definition != null && station != null && yawPivot != null && pitchPivot != null;
+        private float reloadRemainingSeconds;
+
+        public bool IsReloaded => reloadRemainingSeconds <= 0f;
+        public float ReloadRemainingSeconds => reloadRemainingSeconds;
+
+        /// <summary>Starts the reload cycle. Called by fire control after a salvo leaves the barrels.</summary>
+        public void BeginReload()
+        {
+            if (definition != null)
+            {
+                reloadRemainingSeconds = definition.ReloadSeconds;
+            }
+        }
+
+        /// <summary>
+        /// Updates the operating fire control mode context for this actuator.
+        /// </summary>
+        public void SetFCSMode(FCSMode mode)
+        {
+            activeFCSMode = mode;
+        }
 
         /// <summary>
         /// Called by ShipMountSystem immediately after instantiation. Fails loudly rather
@@ -105,7 +131,7 @@ namespace NavalMOBA.Client.Ship
 
         /// <summary>
         /// Sets the traverse setpoint, clamped to the station's arc. Returns false when the
-        /// request was outside the arc, which the FCS can surface as "will not bear".
+        /// request was outside the arc, which the FCS can surface as "will not reach".
         /// </summary>
         public bool SetTargetTraverse(float degreesFromRest)
         {
@@ -136,10 +162,13 @@ namespace NavalMOBA.Client.Ship
         /// Moves the traverse setpoint at the mount's own training rate, for rate-style
         /// manual control where the player holds a key. Keeps manual and automatic on one
         /// code path: this only nudges the setpoint, it never moves the mount directly.
+        ///
+        /// CRITICAL UPDATE: Enforces strict protection rule rejecting manual player key nudging
+        /// if an Automatic FCS mode is active.
         /// </summary>
         public void NudgeTraverse(float direction, float deltaTime)
         {
-            if (definition == null)
+            if (definition == null || activeFCSMode == FCSMode.Automatic)
             {
                 return;
             }
@@ -147,9 +176,13 @@ namespace NavalMOBA.Client.Ship
             SetTargetTraverse(targetTraverseDegrees + direction * definition.TraverseRateDegreesPerSecond * deltaTime);
         }
 
+        /// <summary>
+        /// CRITICAL UPDATE: Enforces strict protection rule rejecting manual player key nudging
+        /// if an Automatic FCS mode is active.
+        /// </summary>
         public void NudgeElevation(float direction, float deltaTime)
         {
-            if (definition == null)
+            if (definition == null || activeFCSMode == FCSMode.Automatic)
             {
                 return;
             }
@@ -191,6 +224,12 @@ namespace NavalMOBA.Client.Ship
             if (!IsInitialized)
             {
                 return;
+            }
+
+            // Slew runs on the simulation tick, so reload shares that clock and stays replayable.
+            if (reloadRemainingSeconds > 0f)
+            {
+                reloadRemainingSeconds = Mathf.Max(0f, reloadRemainingSeconds - deltaTime);
             }
 
             traverseDegrees = Mathf.MoveTowards(

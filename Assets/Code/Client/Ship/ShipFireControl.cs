@@ -1,4 +1,6 @@
+using NavalMOBA.Client.UI;
 using NavalMOBA.Common.SODefs;
+using NavalMOBA.Common;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -43,20 +45,27 @@ namespace NavalMOBA.Client.Ship
         private const float ForwardArcHalfAngleDegrees = 90f;
 
         [Tooltip("Which mounts respond to gunnery input at spawn.")]
-        [SerializeField] private GunSelection defaultSelection = GunSelection.All;
+        [SerializeField] private GunSelection defaultSelection = GunSelection.Primary;
 
         private InputActions inputActions;
         private ShipMountSystem mountSystem;
         private GunSelection selection;
+        private BatteryRole activeBattery = BatteryRole.Primary;
 
         /// <summary>Which group the player currently has selected.</summary>
         public GunSelection Selection => selection;
+        
+        private bool fireRequested;
 
         private void Awake()
         {
             inputActions = new InputActions();
             mountSystem = GetComponent<ShipMountSystem>();
             selection = defaultSelection;
+            if (defaultSelection == GunSelection.Secondary)
+            {
+                activeBattery = BatteryRole.Secondary;
+            }
         }
 
         private void OnEnable()
@@ -90,16 +99,23 @@ namespace NavalMOBA.Client.Ship
         {
             InputActions.ShipActions ship = inputActions.Ship;
 
+            if (ship.Fire.WasPressedThisFrame())
+            {
+                fireRequested = true;
+            }
+            
             if (ship.SelectAllWeapons.WasPressedThisFrame())
             {
                 selection = GunSelection.All;
             }
             else if (ship.SelectPrimaryWeapons.WasPressedThisFrame())
             {
+                activeBattery = BatteryRole.Primary;
                 selection = GunSelection.Primary;
             }
             else if (ship.SelectSecondaryWeapons.WasPressedThisFrame())
             {
+                activeBattery = BatteryRole.Secondary;
                 selection = GunSelection.Secondary;
             }
             else if (ship.SelectFrontWeapons.WasPressedThisFrame())
@@ -110,10 +126,17 @@ namespace NavalMOBA.Client.Ship
             {
                 selection = GunSelection.Aft;
             }
+
         }
 
         public void UpdateSetpoints(float deltaTime)
         {
+            if (fireRequested)
+            {
+                fireRequested = false;
+                FireSelected();
+            }
+
             InputActions.ShipActions ship = inputActions.Ship;
 
             // Traverse is measured clockwise from the station's rest bearing, so a positive
@@ -182,7 +205,7 @@ namespace NavalMOBA.Client.Ship
             return value;
         }
 
-        private static bool IsForward(GunMountSlot station)
+        public static bool IsForward(GunMountSlot station)
         {
             return Mathf.Abs(Mathf.DeltaAngle(0f, station.RestBearingDegrees)) < ForwardArcHalfAngleDegrees;
         }
@@ -194,20 +217,105 @@ namespace NavalMOBA.Client.Ship
         /// </summary>
         public bool IsSelected(GunMountSlot station)
         {
+            if (station.Battery != activeBattery)
+            {
+                return false;
+            }
+
             switch (selection)
             {
                 case GunSelection.All:
-                    return true;
                 case GunSelection.Primary:
-                    return station.Battery == BatteryRole.Primary;
                 case GunSelection.Secondary:
-                    return station.Battery == BatteryRole.Secondary;
+                    return true;
                 case GunSelection.Forward:
                     return IsForward(station);
                 case GunSelection.Aft:
                     return !IsForward(station);
                 default:
                     return false;
+            }
+        }
+        
+        private void FireSelected()
+        {
+            ShipLoadout loadout = mountSystem.Loadout;
+            if (loadout == null)
+            {
+                return;
+            }
+
+            System.Collections.Generic.IReadOnlyList<ShipMountSystem.MountInstance> mounts = mountSystem.GunMounts;
+
+            for (int i = 0; i < mounts.Count; i++)
+            {
+                ShipMountSystem.MountInstance mount = mounts[i];
+                if (!mount.IsEquipped || !IsSelected(mount.Station) || !mount.Controller.IsReloaded)
+                {
+                    continue;
+                }
+
+                AmmoDefinition ammo = loadout.GetAmmo(mount.StationName);
+                if (ammo == null)
+                {
+                    Debug.LogWarning($"ShipFireControl on '{name}': station '{mount.StationName}' has no ammunition assigned.", this);
+                    continue;
+                }
+
+                if (FireMount(mount.Controller, ammo))
+                {
+                    mount.Controller.BeginReload();
+                }
+            }
+        }
+
+        private static bool FireMount(TurretController turret, AmmoDefinition ammo)
+        {
+            Transform[] muzzles = turret.Muzzles;
+            if (muzzles == null || muzzles.Length == 0)
+            {
+                return false;
+            }
+
+            Ballistics.Shell shell = ammo.CreateShell(turret.Definition);
+            if (!shell.IsValid)
+            {
+                return false;
+            }
+
+            if (SalvoHitMarkerSystem.Instance != null)
+            {
+                SalvoHitMarkerSystem.Instance.ClearPriorSalvoMarkers(turret.transform);
+            }
+
+            for (int i = 0; i < muzzles.Length; i++)
+            {
+                Transform muzzle = muzzles[i];
+                Vector3 velocity = muzzle.forward * shell.MuzzleVelocityMetersPerSecond;
+
+                GameObject tracer = ammo.TracerPrefab != null
+                    ? Object.Instantiate(ammo.TracerPrefab, muzzle.position, muzzle.rotation)
+                    : null;
+
+                var projectile = new SimulatedProjectile();
+                projectile.Initialize(
+                    muzzle.position,
+                    velocity,
+                    shell.DragFactor,
+                    ammo,
+                    turret.transform,
+                    tracer,
+                    RegisterImpact);
+            }
+
+            return true;
+        }
+
+        private static void RegisterImpact(Vector3 point, bool hitTarget, Transform origin, SimulatedProjectile projectile)
+        {
+            if (SalvoHitMarkerSystem.Instance != null)
+            {
+                SalvoHitMarkerSystem.Instance.RegisterImpact(origin, point, hitTarget);
             }
         }
     }

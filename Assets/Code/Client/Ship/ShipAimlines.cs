@@ -79,7 +79,6 @@ namespace NavalMOBA.Client.Ship
                 return;
             }
 
-            BatteryRole displayedBattery = DisplayedBattery();
             float shipHeading = transform.eulerAngles.y;
 
             for (int i = 0; i < mounts.Count; i++)
@@ -87,7 +86,7 @@ namespace NavalMOBA.Client.Ship
                 ShipMountSystem.MountInstance mount = mounts[i];
                 LineRenderer line = lines[i];
 
-                if (!mount.IsEquipped || mount.Station.Battery != displayedBattery)
+                if (!mount.IsEquipped)
                 {
                     line.enabled = false;
                     continue;
@@ -116,17 +115,9 @@ namespace NavalMOBA.Client.Ship
         }
 
         /// <summary>
-        /// Which battery's lines are on screen. Secondaries stay hidden until the player
-        /// selects them, at which point the primaries hide instead, so the display never
-        /// shows two batteries of lines at once.
+        /// Both batteries remain visible. Selection only changes which mounts use the
+        /// active color, matching the set of mounts that answer gunnery input.
         /// </summary>
-        private BatteryRole DisplayedBattery()
-        {
-            return fireControl.Selection == ShipFireControl.GunSelection.Secondary
-                ? BatteryRole.Secondary
-                : BatteryRole.Primary;
-        }
-
         private void RebuildLines(int count)
         {
             for (int i = 0; i < lines.Count; i++)
