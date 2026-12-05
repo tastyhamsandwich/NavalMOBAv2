@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cab8ebdd9ed493741bda268bcc0a47f1, type: 3}
+  m_Name: Curtiss SOC Seagull
+  m_EditorClassIdentifier: NavalMOBA.Common::NavalMOBA.Common.SODefs.AircraftDefinition
+  displayName: Curtiss SOC-6 Seagull
+  prefab: {fileID: 3711757485512580025, guid: 66e0aa3ddbbbfbd4db23773d37fc3265, type: 3}
+  nation: 0
+  levelUnlocked: 1
+  cost: 0
+  displacementTons: 5
+  aircraftType: 0
+  damagePoints: 250
+  visionRadius: 100
+  speed: 50
+  aircraftPerFlight: 1
+  maximumFlightTime: 180

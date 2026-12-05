@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7915c4eed8192ec42a8c5330d600d524, type: 3}
+  m_Name: USN 5in HE Test
+  m_EditorClassIdentifier: NavalMOBA.Common::NavalMOBA.Common.SODefs.AmmoDefinition
+  displayName: 5" HE - Dev Test
+  nation: 0
+  levelUnlocked: 1
+  costPerRound: 0
+  ammoType: 1
+  caliberMillimeters: 127
+  shellMassKg: 25
+  dragCoefficient: 0.2
+  muzzleVelocityMultiplier: 1
+  maxDamage: 600
+  penetrationMillimeters: 20
+  referenceVelocityMetersPerSecond: 792
+  fireChance: 0.08
+  proximityFuzeRadiusMeters: 0
+  tracerPrefab: {fileID: 774203353087940904, guid: 140a8c24542b7d945b58fdd941391172, type: 3}

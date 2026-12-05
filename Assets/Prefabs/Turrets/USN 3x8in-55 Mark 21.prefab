@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &3716448801492403171
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      propertyPath: m_Name
+      value: USN 3x8in-55 Mark 21
+      objectReference: {fileID: 0}
+    - target: {fileID: 1910843006230229813, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1910843006230229813, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1910843006230229813, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4063802066973497993}
+  m_SourcePrefab: {fileID: 100100000, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+--- !u!4 &94205054485871501 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -5558052710457231250, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+  m_PrefabInstance: {fileID: 3716448801492403171}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2961072677911392470 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1910843006230229813, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+  m_PrefabInstance: {fileID: 3716448801492403171}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4562731016613838514 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+  m_PrefabInstance: {fileID: 3716448801492403171}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4063802066973497993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4562731016613838514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 198bff0d23dcac14cb0468f3e2d37a9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NavalMoba.Client::NavalMOBA.Client.Ship.TurretController
+  yawPivot: {fileID: 2961072677911392470}
+  pitchPivot: {fileID: 94205054485871501}
+  muzzles:
+  - {fileID: 6531515410614658908}
+  - {fileID: 5029381380084105230}
+  - {fileID: 5715810901106036857}
+--- !u!4 &5029381380084105230 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8527717392569140205, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+  m_PrefabInstance: {fileID: 3716448801492403171}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5715810901106036857 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8989705773845746586, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+  m_PrefabInstance: {fileID: 3716448801492403171}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6531515410614658908 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7581775714279269567, guid: 91fddd00076c64a47b5dde200942a42a, type: 3}
+  m_PrefabInstance: {fileID: 3716448801492403171}
+  m_PrefabAsset: {fileID: 0}

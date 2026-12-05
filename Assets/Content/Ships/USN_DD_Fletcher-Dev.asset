@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab3a44f117b2cad4ba17ebd73b8e9c17, type: 3}
+  m_Name: USN_DD_Fletcher-Dev
+  m_EditorClassIdentifier: NavalMOBA.Common::NavalMOBA.Common.SODefs.ShipDefinition
+  displayName: Fletcher (Dev)
+  prefab: {fileID: 6343080133654058859, guid: 3fb5288e48584bc46a0a16696696eaf1, type: 3}
+  shipClass: 1
+  nation: 0
+  levelUnlocked: 1
+  cost: 0
+  emptyDisplacementTons: 2100
+  maximumDisplacementTons: 2900
+  maxDamagePoints: 10000
+  maxBaseSpeedKnots: 36.5
+  maxReverseSpeedKnots: 5
+  maxBaseTurnRateDegreesPerSecond: 10
+  accelerationKnots: 3
+  decelerationKnots: 3
+  throttleRatePercentPerSecond: 25
+  maxThrottle: 100
+  eepMaxThrottle: 115
+  eepDuration: 20
+  eepCooldown: 15
+  minimumSpeedForTurning: 0.5
+  optimalTurningSpeedFraction: 0.75
+  turnRateDegradationAtFullSpeed: 0.33
+  minimumTurningRadius: 25
+  useRealisticTurning: 1
+  movementStyle: 0
+  primaryGunnerySailorSlots: 2
+  secondaryGunnerySailorSlots: 1
+  supportSailorSlots: 3
+  gunMounts:
+  - slotName: Primary Turret 1
+    hardpointPath: Ship Hull/TurretMount1/TurretMountPoint-F1
+    battery: 0
+    compatibleTurrets:
+    - {fileID: 11400000, guid: 7f80b8038a0f08644ad40dfe6d6ee14a, type: 2}
+    stockTurret: {fileID: 11400000, guid: 7f80b8038a0f08644ad40dfe6d6ee14a, type: 2}
+    stockAmmo: {fileID: 11400000, guid: d9da29705e382e54ab12ae4b288bb1d9, type: 2}
+    restBearingDegrees: 0
+    minTraverseDegrees: -150
+    maxTraverseDegrees: 150
+  - slotName: Primary Turret 2
+    hardpointPath: Ship Hull/TurretMount2/TurretMountPoint-F2
+    battery: 0
+    compatibleTurrets:
+    - {fileID: 11400000, guid: 7f80b8038a0f08644ad40dfe6d6ee14a, type: 2}
+    stockTurret: {fileID: 11400000, guid: 7f80b8038a0f08644ad40dfe6d6ee14a, type: 2}
+    stockAmmo: {fileID: 11400000, guid: d9da29705e382e54ab12ae4b288bb1d9, type: 2}
+    restBearingDegrees: 0
+    minTraverseDegrees: -150
+    maxTraverseDegrees: 150
+  - slotName: Primary Turret 3
+    hardpointPath: Ship Hull/TurretMount3/TurretMountPoint-R1
+    battery: 0
+    compatibleTurrets:
+    - {fileID: 11400000, guid: 7f80b8038a0f08644ad40dfe6d6ee14a, type: 2}
+    stockTurret: {fileID: 11400000, guid: 7f80b8038a0f08644ad40dfe6d6ee14a, type: 2}
+    stockAmmo: {fileID: 11400000, guid: d9da29705e382e54ab12ae4b288bb1d9, type: 2}
+    restBearingDegrees: 180
+    minTraverseDegrees: -150
+    maxTraverseDegrees: 150
+  - slotName: Primary Turret 4
+    hardpointPath: Ship Hull/TurretMount4/TurretMountPoint-R2
+    battery: 0
+    compatibleTurrets:
+    - {fileID: 11400000, guid: 7f80b8038a0f08644ad40dfe6d6ee14a, type: 2}
+    stockTurret: {fileID: 11400000, guid: 7f80b8038a0f08644ad40dfe6d6ee14a, type: 2}
+    stockAmmo: {fileID: 11400000, guid: d9da29705e382e54ab12ae4b288bb1d9, type: 2}
+    restBearingDegrees: 180
+    minTraverseDegrees: -150
+    maxTraverseDegrees: 150
+  - slotName: Primary Turret 5
+    hardpointPath: Ship Hull/TurretMount5/TurretMountPoint-R3
+    battery: 0
+    compatibleTurrets:
+    - {fileID: 11400000, guid: 7f80b8038a0f08644ad40dfe6d6ee14a, type: 2}
+    stockTurret: {fileID: 11400000, guid: 7f80b8038a0f08644ad40dfe6d6ee14a, type: 2}
+    stockAmmo: {fileID: 11400000, guid: d9da29705e382e54ab12ae4b288bb1d9, type: 2}
+    restBearingDegrees: 180
+    minTraverseDegrees: -150
+    maxTraverseDegrees: 150
+  torpedoMounts: []
+  aircraftMounts: []

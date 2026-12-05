@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2412490277859330797
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      propertyPath: m_Name
+      value: USN_CA_Baltimore
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      propertyPath: m_TagString
+      value: Ship
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3655656546299957350}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 872922688664202259}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1635132200951911398}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7591709423267250193}
+  m_SourcePrefab: {fileID: 100100000, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+--- !u!1 &3295380323666147260 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b7c4b5805bd0e3b4a8448b92989515ef, type: 3}
+  m_PrefabInstance: {fileID: 2412490277859330797}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3655656546299957350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3295380323666147260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e155ab7797e2d6498819a463a9df50d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NavalMOBA.Client::NavalMOBA.Client.Controllers.ShipEntity
+  seaLevel: 0
+  waypointIndicatorPrefab: {fileID: 0}
+  waypointLineMaterial: {fileID: 0}
+  waypointLineColor: {r: 0, g: 1, b: 1, a: 1}
+  waypointLineWidth: 2
+--- !u!114 &872922688664202259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3295380323666147260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e54f645c40707d418700150539f52a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NavalMOBA.Client::NavalMOBA.Client.Ship.ShipFireControl
+  defaultSelection: 1
+--- !u!114 &1635132200951911398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3295380323666147260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c31e3aaf04c54be4e9ca154ca889870a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NavalMOBA.Client::NavalMOBA.Client.Ship.ShipMountSystem
+  launchSettings:
+    prepSeconds: 10
+    catapultTurnOutDegrees: 30
+    catapultTurnSeconds: 2
+    launchRunSeconds: 1.2
+    launchSpeedMetersPerSecond: 40
+    climbAngleDegrees: 10
+--- !u!114 &7591709423267250193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3295380323666147260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65a1d002c305fda44ab9f881b9fa244a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NavalMOBA.Client::NavalMOBA.Client.Ship.ShipAimlines
+  selectedColor: {r: 0.2, g: 0.65, b: 1, a: 1}
+  unselectedColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.65}
+  lineWidth: 2
+  lineMaterial: {fileID: 0}
+  standoffMeters: 35
+  lineLengthMeters: 2000

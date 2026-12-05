@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e8243a5679f4514f9eaea619b604fd3, type: 3}
+  m_Name: JapanSailorSpecializationTree
+  m_EditorClassIdentifier: NavalMOBA.Common::NavalMOBA.Common.SailorSpecializationTree
+  nation: 3
+  nodes:
+  - id: ijn_bridge_crew
+    displayName: Bridge Crew
+    description: 
+    branch: 0
+    requiredLevel: 10
+    prerequisiteId: 
+    growthModifiers:
+    - stat: 0
+      amount: 10
+    - stat: 1
+      amount: 8
+    skillsToGrant: 00000000i
+    skillsToRemove: 
+    editorPosition: {x: 120, y: 120}
+  - id: ijn_armament_sailor
+    displayName: Armament Sailor
+    description: 
+    branch: 1
+    requiredLevel: 10
+    prerequisiteId: 
+    growthModifiers:
+    - stat: 2
+      amount: 5
+    - stat: 3
+      amount: 5
+    - stat: 4
+      amount: 5
+    - stat: 5
+      amount: 5
+    skillsToGrant: 0100000004000000i
+    skillsToRemove: 
+    editorPosition: {x: 360, y: 119}
+  - id: ijn_support_sailor
+    displayName: Support Sailor
+    description: 
+    branch: 2
+    requiredLevel: 10
+    prerequisiteId: 
+    growthModifiers:
+    - stat: 6
+      amount: 5
+    - stat: 7
+      amount: 5
+    - stat: 8
+      amount: 5
+    skillsToGrant: 0a0000000b000000i
+    skillsToRemove: 
+    editorPosition: {x: 600, y: 120}

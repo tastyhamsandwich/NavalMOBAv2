@@ -1,0 +1,386 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e8243a5679f4514f9eaea619b604fd3, type: 3}
+  m_Name: UnitedStatesSailorSpecializationTree
+  m_EditorClassIdentifier: NavalMOBA.Common::NavalMOBA.Common.SailorSpecializationTree
+  nation: 0
+  nodes:
+  - id: usn_bridge_crew
+    displayName: Bridge Crew
+    description: "\t"
+    branch: 0
+    requiredLevel: 10
+    prerequisiteId: 
+    growthModifiers:
+    - stat: 0
+      amount: 10
+    - stat: 1
+      amount: 8
+    - stat: 6
+      amount: -5
+    - stat: 7
+      amount: -5
+    - stat: 8
+      amount: -8
+    - stat: 9
+      amount: -10
+    - stat: 10
+      amount: -10
+    - stat: 11
+      amount: -10
+    - stat: 12
+      amount: -10
+    - stat: 13
+      amount: -5
+    skillsToGrant: 00000000i
+    skillsToRemove: 
+    editorPosition: {x: 42, y: 28}
+  - id: usn_armament
+    displayName: Armament Sailor
+    description: 
+    branch: 1
+    requiredLevel: 10
+    prerequisiteId: 
+    growthModifiers:
+    - stat: 0
+      amount: -10
+    - stat: 1
+      amount: 2
+    - stat: 2
+      amount: 8
+    - stat: 3
+      amount: 8
+    - stat: 4
+      amount: 8
+    - stat: 5
+      amount: 8
+    - stat: 6
+      amount: 0
+    - stat: 9
+      amount: -5
+    - stat: 10
+      amount: -5
+    - stat: 11
+      amount: -5
+    - stat: 12
+      amount: -5
+    skillsToGrant: 0100000004000000i
+    skillsToRemove: 
+    editorPosition: {x: 36, y: 165}
+  - id: usn_support
+    displayName: Support Sailor
+    description: 
+    branch: 2
+    requiredLevel: 10
+    prerequisiteId: 
+    growthModifiers:
+    - stat: 0
+      amount: -10
+    - stat: 1
+      amount: -3
+    - stat: 2
+      amount: -3
+    - stat: 3
+      amount: -3
+    - stat: 4
+      amount: -3
+    - stat: 5
+      amount: -3
+    - stat: 6
+      amount: 5
+    - stat: 7
+      amount: 5
+    - stat: 8
+      amount: 5
+    - stat: 9
+      amount: 2
+    - stat: 10
+      amount: 2
+    - stat: 11
+      amount: 2
+    - stat: 12
+      amount: 2
+    skillsToGrant: 0a0000000b000000i
+    skillsToRemove: 
+    editorPosition: {x: 55, y: 688}
+  - id: us_gunnery_sailor
+    displayName: Gunnery Sailor
+    description: 
+    branch: 1
+    requiredLevel: 15
+    prerequisiteId: usn_armament
+    growthModifiers:
+    - stat: 0
+      amount: -3
+    - stat: 2
+      amount: 5
+    - stat: 3
+      amount: 5
+    - stat: 4
+      amount: 5
+    - stat: 5
+      amount: 5
+    - stat: 6
+      amount: -2
+    - stat: 7
+      amount: -2
+    - stat: 8
+      amount: -2
+    - stat: 9
+      amount: -4
+    - stat: 10
+      amount: -4
+    - stat: 11
+      amount: -4
+    - stat: 12
+      amount: -4
+    skillsToGrant: 
+    skillsToRemove: 04000000i
+    editorPosition: {x: 334, y: 250}
+  - id: us_torpedo_sailor
+    displayName: Torpedoman
+    description: 
+    branch: 1
+    requiredLevel: 17
+    prerequisiteId: usn_armament
+    growthModifiers:
+    - stat: 0
+      amount: -2
+    - stat: 1
+      amount: -2
+    - stat: 4
+      amount: 5
+    - stat: 6
+      amount: -2
+    - stat: 7
+      amount: -2
+    - stat: 8
+      amount: -2
+    - stat: 9
+      amount: -2
+    - stat: 10
+      amount: -2
+    - stat: 11
+      amount: -2
+    - stat: 12
+      amount: -2
+    skillsToGrant: 00000000i
+    skillsToRemove: 01000000i
+    editorPosition: {x: 328, y: 63}
+  - id: us_acc_gunnery_sailor
+    displayName: ACC Gunnery Sailor
+    description: 
+    branch: 1
+    requiredLevel: 22
+    prerequisiteId: us_gunnery_sailor
+    growthModifiers:
+    - stat: 0
+      amount: -2
+    - stat: 1
+      amount: -2
+    - stat: 2
+      amount: 8
+    - stat: 3
+      amount: 2
+    - stat: 4
+      amount: -3
+    - stat: 5
+      amount: 4
+    - stat: 6
+      amount: -4
+    - stat: 7
+      amount: -4
+    - stat: 8
+      amount: -4
+    - stat: 9
+      amount: -8
+    - stat: 10
+      amount: -8
+    - stat: 11
+      amount: -8
+    - stat: 12
+      amount: -8
+    skillsToGrant: 
+    skillsToRemove: 
+    editorPosition: {x: 606, y: 102}
+  - id: us_rld_gunnery_sailor
+    displayName: RLD Gunnery Sailor
+    description: 
+    branch: 1
+    requiredLevel: 22
+    prerequisiteId: us_gunnery_sailor
+    growthModifiers:
+    - stat: 0
+      amount: -2
+    - stat: 1
+      amount: -2
+    - stat: 2
+      amount: 2
+    - stat: 3
+      amount: 8
+    - stat: 4
+      amount: -3
+    - stat: 5
+      amount: 4
+    - stat: 6
+      amount: -4
+    - stat: 7
+      amount: -4
+    - stat: 8
+      amount: -4
+    - stat: 9
+      amount: -8
+    - stat: 10
+      amount: -8
+    - stat: 11
+      amount: -8
+    - stat: 12
+      amount: -8
+    skillsToGrant: 
+    skillsToRemove: 
+    editorPosition: {x: 589, y: 249}
+  - id: us_acc_hvy_gunnery_sailor
+    displayName: ACC Heavy Gunnery Sailor
+    description: 
+    branch: 1
+    requiredLevel: 43
+    prerequisiteId: us_acc_gunnery_sailor
+    growthModifiers:
+    - stat: 2
+      amount: 8
+    - stat: 3
+      amount: 2
+    - stat: 4
+      amount: -3
+    - stat: 5
+      amount: 2
+    skillsToGrant: 02000000i
+    skillsToRemove: 
+    editorPosition: {x: 849, y: 103}
+  - id: us_rld_hvy_gunnery_sailor
+    displayName: RLD Heavy Gunnery Sailor
+    description: 
+    branch: 1
+    requiredLevel: 43
+    prerequisiteId: us_rld_gunnery_sailor
+    growthModifiers:
+    - stat: 2
+      amount: 2
+    - stat: 3
+      amount: 8
+    - stat: 4
+      amount: -3
+    - stat: 5
+      amount: 2
+    skillsToGrant: 02000000i
+    skillsToRemove: 
+    editorPosition: {x: 827, y: 248}
+  - id: us_acc_huge_gunnery_sailor
+    displayName: ACC Huge Gunnery Sailor
+    description: 
+    branch: 1
+    requiredLevel: 65
+    prerequisiteId: us_acc_hvy_gunnery_sailor
+    growthModifiers:
+    - stat: 2
+      amount: 10
+    - stat: 3
+      amount: 3
+    - stat: 4
+      amount: -3
+    - stat: 5
+      amount: 2
+    skillsToGrant: 03000000i
+    skillsToRemove: 
+    editorPosition: {x: 1093, y: 106}
+  - id: us_rld_huge_gunnery_sailor
+    displayName: RLD Huge Gunnery Sailor
+    description: 
+    branch: 1
+    requiredLevel: 65
+    prerequisiteId: us_rld_hvy_gunnery_sailor
+    growthModifiers:
+    - stat: 2
+      amount: 3
+    - stat: 3
+      amount: 10
+    - stat: 4
+      amount: -3
+    - stat: 5
+      amount: 2
+    skillsToGrant: 03000000i
+    skillsToRemove: 
+    editorPosition: {x: 1072, y: 247}
+  - id: us_2nd_repairman
+    displayName: Repairman, 2nd Grade
+    description: 
+    branch: 2
+    requiredLevel: 15
+    prerequisiteId: usn_support
+    growthModifiers:
+    - stat: 6
+      amount: 5
+    skillsToGrant: 
+    skillsToRemove: 0b000000i
+    editorPosition: {x: 294, y: 437}
+  - id: us_2nd_restorer
+    displayName: Restorer, 2nd Grade
+    description: 
+    branch: 2
+    requiredLevel: 15
+    prerequisiteId: usn_support
+    growthModifiers:
+    - stat: 7
+      amount: 5
+    skillsToGrant: 
+    skillsToRemove: 0b000000i
+    editorPosition: {x: 290, y: 588}
+  - id: us_2nd_engineer
+    displayName: Engineer, 2nd Grade
+    description: 
+    branch: 2
+    requiredLevel: 17
+    prerequisiteId: usn_support
+    growthModifiers:
+    - stat: 8
+      amount: 7
+    skillsToGrant: 
+    skillsToRemove: 0a000000i
+    editorPosition: {x: 293, y: 736}
+  - id: us_pilot_trainee
+    displayName: Pilot Trainee
+    description: 
+    branch: 2
+    requiredLevel: 33
+    prerequisiteId: usn_support
+    growthModifiers:
+    - stat: 9
+      amount: 6
+    - stat: 10
+      amount: 1
+    - stat: 11
+      amount: 1
+    skillsToGrant: 06000000i
+    skillsToRemove: 0a0000000b000000i
+    editorPosition: {x: 292, y: 866}
+  - id: us_2nd_deck_ops
+    displayName: Deck Ops, 2nd Grade
+    description: 
+    branch: 2
+    requiredLevel: 37
+    prerequisiteId: usn_support
+    growthModifiers:
+    - stat: 12
+      amount: 8
+    skillsToGrant: 09000000i
+    skillsToRemove: 0a0000000b000000i
+    editorPosition: {x: 292, y: 996}

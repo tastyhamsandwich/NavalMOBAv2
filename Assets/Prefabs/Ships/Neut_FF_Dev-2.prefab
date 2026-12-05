@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5292197113969691046
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 120.930466
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0000012902592
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 58.989624
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8161591502761893676, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_Name
+      value: PrimaryTurretMount-F2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8026234285625372644, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8026234285625372644, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6866134939075866908, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_Name
+      value: TurretPedestal-F2
+      objectReference: {fileID: 0}
+    - target: {fileID: -2687920257363679806, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_Name
+      value: PrimaryTurretMount-F1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2061575378431514120, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2061575378431514120, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: -460999277195690820, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_Name
+      value: TurretPedestal-F1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_Name
+      value: NeutralDevFrigate_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3886949180676400253, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_Name
+      value: Ship Hull
+      objectReference: {fileID: 0}
+    - target: {fileID: 4264636379709010407, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_Name
+      value: TurretPedestal-R1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5875245901005104130, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_Name
+      value: PrimaryTurretMount-R1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9192369903681480492, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
+      propertyPath: m_Name
+      value: Neut_FF_Dev-2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a59f9c8c89a8dc34bbcb8fefe7c842eb, type: 3}
