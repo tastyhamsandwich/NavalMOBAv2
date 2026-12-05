@@ -1,3 +1,4 @@
+using NavalMOBA.Common.Enums;
 using UnityEngine;
 
 namespace NavalMOBA.Common.SODefs
@@ -10,5 +11,20 @@ namespace NavalMOBA.Common.SODefs
     [CreateAssetMenu(menuName = "Naval MOBA/Aircraft Definition", fileName = "NewAircraftDefinition")]
     public sealed class AircraftDefinition : EquipmentDefinition
     {
+        
+        [Header("Aircraft Definition")]
+        [SerializeField] AircraftType aircraftType;
+
+        [Header("Aircraft Statistics")]
+        [Tooltip("Aircraft durability, in damage points. Average value = 100")]
+        [SerializeField] private float damagePoints;
+        [Tooltip("Spotting radius while airborne, in metres.")]
+        [SerializeField, Min(0f)] private float visionRadius;
+        [SerializeField] private float speed;
+        [SerializeField] private int aircraftPerFlight = 1;
+        [Tooltip("Time aircraft can stay airborne before turning back for refueling, in seconds.")]
+        [SerializeField] private int maximumFlightTime = 180;
+
+        public float VisionRadiusMeters => visionRadius;
     }
 }

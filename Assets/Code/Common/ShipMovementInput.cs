@@ -10,6 +10,8 @@ namespace NavalMOBA.Common
     {
         public bool ThrottleUpHeld;
         public bool ThrottleDownHeld;
+        public bool ThrottleUpReleasedThisFrame;
+        public bool ThrottleDownReleasedThisFrame;
         public bool SetWaypointRequested;
         public Vector3 WaypointWorldPosition;
     }

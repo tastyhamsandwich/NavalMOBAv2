@@ -35,6 +35,16 @@ namespace NavalMOBA.Common.SODefs
         [Tooltip("Full load limit in metric tons. Empty displacement plus fitted equipment may not exceed this.")]
         [SerializeField, Min(0f)] private float maximumDisplacementTons = 2900f;
 
+        [Header("Survivability")]
+        [Tooltip("Maximum damage (health) points for ship. Average values: FF: 7500, DD: 15000, CL: 17500, CA: 25000, BC: 35000, BB: 50000, CV: 30000")]
+        [SerializeField, Min(0f)] private float maxDamagePoints = 7500f;
+        [Header("Armor")]
+        [Tooltip("Nominal vertical belt armor in millimetres. Leave at 0 for an unarmored hull. Impact angle increases effective thickness.")]
+        [SerializeField, Min(0f)] private float beltArmorMillimeters;
+
+        [Tooltip("Nominal horizontal deck armor in millimetres. Leave at 0 for an unarmored hull. Impact angle increases effective thickness.")]
+        [SerializeField, Min(0f)] private float deckArmorMillimeters;
+
         [Header("Mobility")]
         [Tooltip("Top speed ahead in knots at 100 percent throttle, before EEP overboost.")]
         [SerializeField, Min(0f)] private float maxBaseSpeedKnots = 36f;
@@ -79,6 +89,10 @@ namespace NavalMOBA.Common.SODefs
 
         [SerializeField] private ShipMovementStyle movementStyle = ShipMovementStyle.SteeringHold;
 
+        [Header("Vision")]
+        [Tooltip("Base spotting radius in metres, clean hull with baseline crew. Spotter skill and weather modify it at runtime.")]
+        [SerializeField, Min(0f)] private float visionRadiusMeters = 1000f;
+
         [Header("Sailor Slots")]
         [SerializeField, Min(0)] private int primaryGunnerySailorSlots = 2;
         [SerializeField, Min(0)] private int secondaryGunnerySailorSlots = 1;
@@ -89,11 +103,23 @@ namespace NavalMOBA.Common.SODefs
         [SerializeField] private List<GunMountSlot> gunMounts = new List<GunMountSlot>();
         [SerializeField] private List<TorpedoMountSlot> torpedoMounts = new List<TorpedoMountSlot>();
         [SerializeField] private List<AircraftMountSlot> aircraftMounts = new List<AircraftMountSlot>();
+        [SerializeField] private GameObject primaryAAGunType;
+        [SerializeField] private GameObject secondaryAAGunType;
+
+        [Header("Aircraft")] 
+        [Tooltip("How many aircraft in total this ship is capable of carrying.")]
+        [SerializeField] private int maxStoredAircraft;
+        [Tooltip("How many aircraft this ship is capable of preparing for launch at the same time. Warships, this will be how many catapults they have. Carriers will be capable of several at once.")]
+        [SerializeField] private int maxSimultaneousAircraft;
+        
 
         public string DisplayName => string.IsNullOrEmpty(displayName) ? name : displayName;
         public GameObject Prefab => prefab;
         public ShipClass ShipClass => shipClass;
         public Nation Nation => nation;
+
+        public GameObject PrimaryAAGunType => primaryAAGunType;
+        public GameObject SecondaryAAGunType => secondaryAAGunType;
 
         public int LevelUnlocked => levelUnlocked;
         public int Cost => cost;
@@ -101,11 +127,20 @@ namespace NavalMOBA.Common.SODefs
         public float EmptyDisplacementTons => emptyDisplacementTons;
         public float MaximumDisplacementTons => maximumDisplacementTons;
 
+        public float MaxDamagePoints => maxDamagePoints;
+        public float BeltArmorMillimeters => beltArmorMillimeters;
+        public float DeckArmorMillimeters => deckArmorMillimeters;
+        
         /// <summary>Tonnage available for fitted equipment. Zero means a fixed loadout.</summary>
         public float EquipmentDisplacementBudgetTons => Mathf.Max(0f, maximumDisplacementTons - emptyDisplacementTons);
 
+        public float VisionRadiusMeters => visionRadiusMeters;
+
         public float MaxBaseSpeedKnots => maxBaseSpeedKnots;
         public float MaxBaseTurnRateDegreesPerSecond => maxBaseTurnRateDegreesPerSecond;
+        
+        public int MaxStoredAircraft => maxStoredAircraft;
+        public int MaxSimultaneousAircraft => maxSimultaneousAircraft;
 
         /// <summary>
         /// Builds the mobility bundle the shared movement simulation runs against. The

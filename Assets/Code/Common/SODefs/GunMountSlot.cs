@@ -19,6 +19,9 @@ namespace NavalMOBA.Common.SODefs
         [Tooltip("Fitted by default on a stock hull. Must also appear in the compatible list.")]
         [SerializeField] private TurretDefinition stockTurret;
 
+        [Tooltip("Ammunition fitted by default on a stock hull. Must fit the stock turret.")]
+        [SerializeField] private AmmoDefinition stockAmmo;
+
         [Header("Arc")]
         [Tooltip("Bearing the mount rests at with zero traverse, in degrees clockwise from the bow. 0 for forward mounts, 180 for aft mounts. Applied as a yaw offset at spawn, so hardpoints do not need to be pre-rotated.")]
         [SerializeField, Range(-180f, 180f)] private float restBearingDegrees;
@@ -32,6 +35,7 @@ namespace NavalMOBA.Common.SODefs
         public BatteryRole Battery => battery;
         public IReadOnlyList<TurretDefinition> CompatibleTurrets => compatibleTurrets;
         public TurretDefinition StockTurret => stockTurret;
+        public AmmoDefinition StockAmmo => stockAmmo;
         public float RestBearingDegrees => restBearingDegrees;
         public float MinTraverseDegrees => minTraverseDegrees;
         public float MaxTraverseDegrees => maxTraverseDegrees;

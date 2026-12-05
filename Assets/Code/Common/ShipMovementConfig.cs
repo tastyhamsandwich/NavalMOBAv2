@@ -38,6 +38,7 @@ namespace NavalMOBA.Common
         public float eepMaxThrottle = 115f;
         public float eepDuration = 20f;
         public float eepCooldown = 15f;
+        public float eepThrottleRecoverySeconds = 1f;
 
         /// <summary>
         /// Peak rate of turn in degrees per second, reached at

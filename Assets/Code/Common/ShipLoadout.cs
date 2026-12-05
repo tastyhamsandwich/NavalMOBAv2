@@ -26,6 +26,8 @@ namespace NavalMOBA.Common
 
         public IReadOnlyDictionary<string, TurretDefinition> GunAssignments => gunAssignments;
 
+        private readonly Dictionary<string, AmmoDefinition> ammoAssignments = new Dictionary<string, AmmoDefinition>();
+        
         /// <summary>
         /// Builds the stock fit: every gun station gets its authored default. This is what
         /// the prototype spawner uses and what a new player starts with.
@@ -45,6 +47,10 @@ namespace NavalMOBA.Common
                 if (mount.StockTurret != null)
                 {
                     loadout.gunAssignments[mount.SlotName] = mount.StockTurret;
+                }
+                if (mount.StockAmmo != null)
+                {
+                    loadout.ammoAssignments[mount.SlotName] = mount.StockAmmo;
                 }
             }
 
@@ -72,6 +78,29 @@ namespace NavalMOBA.Common
         {
             return slotName != null && gunAssignments.TryGetValue(slotName, out TurretDefinition turret)
                 ? turret
+                : null;
+        }
+        
+        public void AssignAmmo(string slotName, AmmoDefinition ammo)
+        {
+            if (string.IsNullOrEmpty(slotName))
+            {
+                return;
+            }
+
+            if (ammo == null)
+            {
+                ammoAssignments.Remove(slotName);
+                return;
+            }
+
+            ammoAssignments[slotName] = ammo;
+        }
+
+        public AmmoDefinition GetAmmo(string slotName)
+        {
+            return slotName != null && ammoAssignments.TryGetValue(slotName, out AmmoDefinition ammo)
+                ? ammo
                 : null;
         }
 
@@ -132,6 +161,21 @@ namespace NavalMOBA.Common
                 }
             }
 
+            foreach (KeyValuePair<string, AmmoDefinition> entry in ammoAssignments)
+            {
+                TurretDefinition gun = GetGun(entry.Key);
+                if (gun == null)
+                {
+                    errors?.Add($"Ammunition '{entry.Value.DisplayName}' is assigned to station '{entry.Key}', which has no gun fitted.");
+                    valid = false;
+                }
+                else if (!entry.Value.FitsGun(gun))
+                {
+                    errors?.Add($"Ammunition '{entry.Value.DisplayName}' does not fit '{gun.DisplayName}' at station '{entry.Key}'.");
+                    valid = false;
+                }
+            }
+            
             float total = TotalDisplacementTons;
             if (total > Hull.MaximumDisplacementTons)
             {

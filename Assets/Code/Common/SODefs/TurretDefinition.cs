@@ -28,6 +28,11 @@ namespace NavalMOBA.Common.SODefs
         /// </summary>
         public const float AntiAirMinimumElevationDegrees = 55f;
 
+
+        [Header("Identification")]
+        [Tooltip("A unique identifier for this mount, such as 5in-38_Mk21. This is used to match a mount to its definition.")]
+        [SerializeField] private string mountId;
+
         [Header("Ordnance")]
         [Tooltip("Bore diameter in millimetres. 5in/38 is 127mm.")]
         [SerializeField, Min(1f)] private float caliberMillimeters = 127f;

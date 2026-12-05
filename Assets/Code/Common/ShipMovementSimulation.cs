@@ -22,8 +22,7 @@ namespace NavalMOBA.Common
             ShipMovementState state,
             ShipMovementInput input,
             ShipMovementConfig config,
-            float deltaTime)
-        {
+            float deltaTime) {
             float acceleration = config.accelerationKnots * ShipMovementConfig.KnotsToMetersPerSecond;
             float deceleration = config.decelerationKnots * ShipMovementConfig.KnotsToMetersPerSecond;
             float maxForwardSpeed = config.maxForwardSpeedKnots * ShipMovementConfig.KnotsToMetersPerSecond;
@@ -35,21 +34,18 @@ namespace NavalMOBA.Common
 
             state.Position += HeadingToForward(state.HeadingDegrees) * state.CurrentSpeed * deltaTime;
 
-            if (input.SetWaypointRequested)
-            {
+            if (input.SetWaypointRequested) {
                 state = SetWaypoint(state, config, input.WaypointWorldPosition);
             }
 
-            if (state.HasWaypoint)
-            {
+            if (state.HasWaypoint) {
                 state = TickWaypointNavigation(state, config, deltaTime);
             }
 
             return state;
         }
 
-        private static Vector3 HeadingToForward(float headingDegrees)
-        {
+        private static Vector3 HeadingToForward(float headingDegrees) {
             return Quaternion.Euler(0f, headingDegrees, 0f) * Vector3.forward;
         }
 
@@ -59,99 +55,116 @@ namespace NavalMOBA.Common
             ShipMovementState state,
             ShipMovementInput input,
             ShipMovementConfig config,
-            float deltaTime)
-        {
+            float deltaTime) {
             bool speedUp = input.ThrottleUpHeld;
             bool slowDown = input.ThrottleDownHeld;
+
+            if (input.ThrottleUpReleasedThisFrame) state.ThrottleUpNeedsRelease = false;
+            if (input.ThrottleDownReleasedThisFrame) state.ThrottleDownNeedsRelease = false;
+
+            if (state.EepThrottleRecoveryRemaining > 0f) {
+                float recoveryDuration = Mathf.Max(0.01f, config.eepThrottleRecoverySeconds);
+                state.EepThrottleRecoveryRemaining = Mathf.Max(0f, state.EepThrottleRecoveryRemaining - deltaTime);
+
+                float recoveryThrottle = Mathf.Lerp(config.maxThrottle, config.eepMaxThrottle,
+                    state.EepThrottleRecoveryRemaining / recoveryDuration);
+
+                state.CurrentThrottle = Mathf.Min(state.CurrentThrottle, recoveryThrottle);
+                state.ThrottleUpNeedsRelease = true;
+            }
+
+            speedUp &= !state.ThrottleUpNeedsRelease;
+            slowDown &= !state.ThrottleDownNeedsRelease;
 
             // Throttle is a 0-100 engine order, so it must ramp in percent per second. It is
             // deliberately NOT driven by accelerationKnots (metres per second squared); the
             // two were conflated once and made full throttle take 65 seconds to reach.
             float throttleRate = config.throttleRatePercentPerSecond;
 
-            if (speedUp && !slowDown)
-            {
+            if (speedUp && !slowDown) {
                 float targetThrottle = state.EepActive ? config.eepMaxThrottle : config.maxThrottle;
-                state.CurrentThrottle = Mathf.MoveTowards(state.CurrentThrottle, targetThrottle, throttleRate * deltaTime);
 
-                if (!state.EepActive
-                    && Mathf.Approximately(state.CurrentThrottle, config.maxThrottle)
-                    && state.WaitingForSecondPress
-                    && !state.EepOnCooldown)
-                {
-                    state = ActivateEep(state, config);
-                    state.WaitingForSecondPress = false;
-                }
+                state.CurrentThrottle =
+                    Mathf.MoveTowards(state.CurrentThrottle, targetThrottle, throttleRate * deltaTime);
             }
-            else if (slowDown && !speedUp)
-            {
-                state.CurrentThrottle = Mathf.MoveTowards(state.CurrentThrottle, -config.maxThrottle, throttleRate * deltaTime);
+            else if (slowDown && !speedUp) {
+                float lowerBoundary = state.CurrentThrottle > 0f ? 0f : -config.maxThrottle;
 
-                if (state.AtMaxThrottle && state.CurrentThrottle < config.maxThrottle)
-                {
+                state.CurrentThrottle =
+                    Mathf.MoveTowards(state.CurrentThrottle, lowerBoundary, throttleRate * deltaTime);
+
+                if (Mathf.Approximately(state.CurrentThrottle, lowerBoundary)) {
+                    state.ThrottleDownNeedsRelease = true;
+                }
+
+                if (state.AtMaxThrottle && state.CurrentThrottle < config.maxThrottle) {
                     state.AtMaxThrottle = false;
                 }
 
-                if (state.EepActive && state.CurrentThrottle <= config.maxThrottle)
-                {
+                if (state.EepActive && state.CurrentThrottle <= config.maxThrottle) {
                     state = EndEep(state, config);
+                }
+
+                if (Mathf.Approximately(state.CurrentThrottle, 0f)) {
+                    state.ThrottleDownNeedsRelease = true;
                 }
             }
 
-            if (Mathf.Approximately(state.CurrentThrottle, config.maxThrottle))
-            {
-                if (!state.AtMaxThrottle)
-                {
+            if (Mathf.Approximately(state.CurrentThrottle, config.maxThrottle)) {
+                if (!state.AtMaxThrottle) {
                     state.AtMaxThrottle = true;
                 }
 
-                if (!speedUp && state.AtMaxThrottle)
-                {
+                if (!input.ThrottleUpHeld && !state.EepActive && !state.EepOnCooldown && state.AtMaxThrottle) {
                     state.WaitingForSecondPress = true;
+                }
+
+                if (speedUp && state.WaitingForSecondPress && !state.EepOnCooldown && !state.EepActive) {
+                    state = ActivateEep(state, config);
+                    state.WaitingForSecondPress = false;
+                    state.ThrottleUpNeedsRelease = true;
                 }
             }
 
             return TickEepTimers(state, config, deltaTime);
         }
 
-        private static ShipMovementState ActivateEep(ShipMovementState state, ShipMovementConfig config)
-        {
-            if (state.EepActive || state.EepOnCooldown)
-            {
+        private static ShipMovementState ActivateEep(ShipMovementState state, ShipMovementConfig config) {
+            if (state.EepActive || state.EepOnCooldown) {
                 return state;
             }
 
             state.EepActive = true;
             state.EepDurationRemaining = config.eepDuration;
+
             return state;
         }
 
-        private static ShipMovementState EndEep(ShipMovementState state, ShipMovementConfig config)
-        {
+        private static ShipMovementState EndEep(ShipMovementState state, ShipMovementConfig config) {
             state.EepActive = false;
             state.EepDurationRemaining = 0f;
-            state.CurrentThrottle = config.maxThrottle;
+            state.EepThrottleRecoveryRemaining = config.eepThrottleRecoverySeconds;
+            state.ThrottleUpNeedsRelease = true;
             state.EepOnCooldown = true;
             state.EepCooldownRemaining = config.eepCooldown;
+
             return state;
         }
 
-        private static ShipMovementState TickEepTimers(ShipMovementState state, ShipMovementConfig config, float deltaTime)
-        {
-            if (state.EepActive)
-            {
+        private static ShipMovementState TickEepTimers(ShipMovementState state, ShipMovementConfig config,
+            float deltaTime) {
+            if (state.EepActive) {
                 state.EepDurationRemaining -= deltaTime;
-                if (state.EepDurationRemaining <= 0f)
-                {
+
+                if (state.EepDurationRemaining <= 0f) {
                     state = EndEep(state, config);
                 }
             }
 
-            if (state.EepOnCooldown)
-            {
+            if (state.EepOnCooldown) {
                 state.EepCooldownRemaining -= deltaTime;
-                if (state.EepCooldownRemaining <= 0f)
-                {
+
+                if (state.EepCooldownRemaining <= 0f) {
                     state.EepOnCooldown = false;
                     state.EepCooldownRemaining = 0f;
                 }
@@ -169,30 +182,26 @@ namespace NavalMOBA.Common
             float maxReverseSpeed,
             float acceleration,
             float deceleration,
-            float deltaTime)
-        {
+            float deltaTime) {
             float targetSpeed;
 
-            if (state.CurrentThrottle >= 0f && state.CurrentThrottle <= config.maxThrottle)
-            {
+            if (state.CurrentThrottle >= 0f && state.CurrentThrottle <= config.maxThrottle) {
                 targetSpeed = maxForwardSpeed * (state.CurrentThrottle / config.maxThrottle);
             }
-            else if (state.CurrentThrottle > config.maxThrottle && state.EepActive)
-            {
+            else if (state.CurrentThrottle > config.maxThrottle && state.EepActive) {
                 targetSpeed = maxForwardSpeed * 1.15f * (state.CurrentThrottle / config.eepMaxThrottle);
             }
-            else
-            {
+            else {
                 targetSpeed = -(maxReverseSpeed * (state.CurrentThrottle / -config.maxThrottle));
             }
 
             float rate = Mathf.Abs(targetSpeed) > Mathf.Abs(state.CurrentSpeed) ? acceleration : deceleration;
             state.CurrentSpeed = Mathf.MoveTowards(state.CurrentSpeed, targetSpeed, rate * deltaTime);
+
             return state;
         }
 
-        private static ShipMovementState TickTurningParameters(ShipMovementState state, ShipMovementConfig config)
-        {
+        private static ShipMovementState TickTurningParameters(ShipMovementState state, ShipMovementConfig config) {
             float speedMps = Mathf.Abs(state.CurrentSpeed);
             float turnRate = CalculateTurnRateAtSpeed(config, speedMps);
 
@@ -218,38 +227,33 @@ namespace NavalMOBA.Common
         /// unable to hit an authored degradation figure: the geometry dictated the falloff and
         /// the designer had no say in it.
         /// </summary>
-        private static float CalculateTurnRateAtSpeed(ShipMovementConfig config, float speedMps)
-        {
-            if (speedMps < config.minimumSpeedForTurning)
-            {
+        private static float CalculateTurnRateAtSpeed(ShipMovementConfig config, float speedMps) {
+            if (speedMps < config.minimumSpeedForTurning) {
                 return 0f;
             }
 
             float peakRate = config.baseTurnRateDegreesPerSecond;
 
-            if (!config.useRealisticTurning)
-            {
+            if (!config.useRealisticTurning) {
                 return peakRate;
             }
 
             float topSpeedMps = config.maxForwardSpeedKnots * ShipMovementConfig.KnotsToMetersPerSecond;
             float optimalSpeedMps = topSpeedMps * config.optimalTurningSpeedFraction;
 
-            if (speedMps <= optimalSpeedMps)
-            {
+            if (speedMps <= optimalSpeedMps) {
                 return peakRate * Mathf.InverseLerp(config.minimumSpeedForTurning, optimalSpeedMps, speedMps);
             }
 
             // InverseLerp clamps, so EEP overboost past 100 percent throttle costs no more
             // rate than flank does. Change to an unclamped ratio if overboost should hurt.
             float overspeed = Mathf.InverseLerp(optimalSpeedMps, topSpeedMps, speedMps);
+
             return peakRate * (1f - config.turnRateDegradationAtFullSpeed * overspeed);
         }
 
-        private static float CalculateMaxTurnAngle(ShipMovementConfig config, float distance, float speed)
-        {
-            if (Mathf.Abs(speed) <= config.minimumSpeedForTurning)
-            {
+        private static float CalculateMaxTurnAngle(ShipMovementConfig config, float distance, float speed) {
+            if (Mathf.Abs(speed) <= config.minimumSpeedForTurning) {
                 return 180f;
             }
 
@@ -267,16 +271,16 @@ namespace NavalMOBA.Common
             ShipMovementConfig config,
             ShipMovementState state,
             float requiredAngle,
-            float distance)
-        {
+            float distance) {
             float timeNeeded = requiredAngle / config.baseTurnRateDegreesPerSecond;
             float requiredSpeed = distance / timeNeeded;
             float speedReduction = Mathf.Clamp01(requiredSpeed / Mathf.Abs(state.CurrentSpeed));
+
             return 1f - speedReduction;
         }
 
-        private static bool CanReachWithTightTurn(ShipMovementConfig config, ShipMovementState state, Vector3 waypointPosition)
-        {
+        private static bool CanReachWithTightTurn(ShipMovementConfig config, ShipMovementState state,
+            Vector3 waypointPosition) {
             float distanceToWaypoint = Vector3.Distance(state.Position, waypointPosition);
 
             // Now that the flown radius is derived from rate it is 80m to 185m rather than the
@@ -292,8 +296,8 @@ namespace NavalMOBA.Common
 
         // ---- Waypoint navigation ----
 
-        private static ShipMovementState SetWaypoint(ShipMovementState state, ShipMovementConfig config, Vector3 point)
-        {
+        private static ShipMovementState
+            SetWaypoint(ShipMovementState state, ShipMovementConfig config, Vector3 point) {
             state.HasWaypoint = true;
             state.WaypointPosition = point;
 
@@ -313,8 +317,7 @@ namespace NavalMOBA.Common
 
             state.CurrentWaypointAnalysis = AnalyzeWaypointReachability(state, config, point);
 
-            if (state.IsAutoThrottling)
-            {
+            if (state.IsAutoThrottling) {
                 state.CurrentThrottle = state.OriginalThrottleBeforeThrottling;
                 state.IsAutoThrottling = false;
             }
@@ -325,8 +328,7 @@ namespace NavalMOBA.Common
         private static WaypointAnalysis AnalyzeWaypointReachability(
             ShipMovementState state,
             ShipMovementConfig config,
-            Vector3 waypointPosition)
-        {
+            Vector3 waypointPosition) {
             var analysis = new WaypointAnalysis();
 
             Vector3 targetDir = waypointPosition - state.Position;
@@ -336,41 +338,45 @@ namespace NavalMOBA.Common
             float distanceToWaypoint = Vector3.Distance(state.Position, waypointPosition);
 
             analysis.maxTurnAngleAtCurrentSpeed = CalculateMaxTurnAngle(config, distanceToWaypoint, state.CurrentSpeed);
-            analysis.maxTurnAngleAtReducedSpeed = CalculateMaxTurnAngle(config, distanceToWaypoint, state.CurrentSpeed * 0.5f);
 
-            if (analysis.requiredTurnAngle <= analysis.maxTurnAngleAtCurrentSpeed)
-            {
+            analysis.maxTurnAngleAtReducedSpeed =
+                CalculateMaxTurnAngle(config, distanceToWaypoint, state.CurrentSpeed * 0.5f);
+
+            if (analysis.requiredTurnAngle <= analysis.maxTurnAngleAtCurrentSpeed) {
                 analysis.reachability = WaypointReachability.DirectlyReachable;
                 analysis.willRequireAutoThrottling = false;
                 analysis.willTriggerBreakOff = false;
+
                 analysis.analysisDetails =
                     $"Directly reachable - Required: {analysis.requiredTurnAngle:F1}°, Available: {analysis.maxTurnAngleAtCurrentSpeed:F1}°";
             }
             else if (config.movementStyle == ShipMovementStyle.AutomaticThrottling
-                     && analysis.requiredTurnAngle <= analysis.maxTurnAngleAtReducedSpeed)
-            {
+                     && analysis.requiredTurnAngle <= analysis.maxTurnAngleAtReducedSpeed) {
                 analysis.reachability = WaypointReachability.RequiresThrottling;
                 analysis.willRequireAutoThrottling = true;
                 analysis.willTriggerBreakOff = false;
-                analysis.recommendedThrottleReduction = CalculateThrottleReductionForTurn(config, state, analysis.requiredTurnAngle, distanceToWaypoint);
+
+                analysis.recommendedThrottleReduction =
+                    CalculateThrottleReductionForTurn(config, state, analysis.requiredTurnAngle, distanceToWaypoint);
+
                 analysis.analysisDetails =
                     $"Requires throttling - Required: {analysis.requiredTurnAngle:F1}°, Current speed allows: {analysis.maxTurnAngleAtCurrentSpeed:F1}°, Reduced speed allows: {analysis.maxTurnAngleAtReducedSpeed:F1}°";
             }
             else if ((config.movementStyle == ShipMovementStyle.BreakOffOnClosestApproach
                       || config.movementStyle == ShipMovementStyle.BreakOffOnFirstApproach)
-                     && CanReachWithTightTurn(config, state, waypointPosition))
-            {
+                     && CanReachWithTightTurn(config, state, waypointPosition)) {
                 analysis.reachability = WaypointReachability.WillBreakOff;
                 analysis.willRequireAutoThrottling = false;
                 analysis.willTriggerBreakOff = config.movementStyle != ShipMovementStyle.SteeringHold;
+
                 analysis.analysisDetails =
                     $"Will break off - Turn too sharp ({analysis.requiredTurnAngle:F1}°) for available distance. Break-off logic will activate.";
             }
-            else
-            {
+            else {
                 analysis.reachability = WaypointReachability.Unreachable;
                 analysis.willRequireAutoThrottling = false;
                 analysis.willTriggerBreakOff = true;
+
                 analysis.analysisDetails =
                     $"Unreachable - Required turn ({analysis.requiredTurnAngle:F1}°) exceeds ship's capabilities at this distance.";
             }
@@ -378,8 +384,8 @@ namespace NavalMOBA.Common
             return analysis;
         }
 
-        private static ShipMovementState TickWaypointNavigation(ShipMovementState state, ShipMovementConfig config, float deltaTime)
-        {
+        private static ShipMovementState TickWaypointNavigation(ShipMovementState state, ShipMovementConfig config,
+            float deltaTime) {
             Vector3 targetDir = state.WaypointPosition - state.Position;
             targetDir.y = 0f;
 
@@ -387,27 +393,23 @@ namespace NavalMOBA.Common
             Vector2 targetPos2D = new Vector2(state.WaypointPosition.x, state.WaypointPosition.z);
             float distanceToTarget = Vector2.Distance(shipPos2D, targetPos2D);
 
-            if (state.CurrentWaypointAnalysis != null)
-            {
+            if (state.CurrentWaypointAnalysis != null) {
                 WaypointAnalysis newAnalysis = AnalyzeWaypointReachability(state, config, state.WaypointPosition);
-                if (newAnalysis.reachability != state.CurrentWaypointAnalysis.reachability)
-                {
+
+                if (newAnalysis.reachability != state.CurrentWaypointAnalysis.reachability) {
                     state.CurrentWaypointAnalysis = newAnalysis;
                 }
             }
 
-            if (distanceToTarget < state.ClosestDistanceToWaypoint)
-            {
+            if (distanceToTarget < state.ClosestDistanceToWaypoint) {
                 state.ClosestDistanceToWaypoint = distanceToTarget;
             }
 
-            if (distanceToTarget < WaypointArrivalDistance)
-            {
+            if (distanceToTarget < WaypointArrivalDistance) {
                 return ClearWaypoint(state);
             }
 
-            switch (config.movementStyle)
-            {
+            switch (config.movementStyle) {
                 case ShipMovementStyle.SteeringHold:
                     return PerformTurn(state, targetDir, state.CurrentTurnRateDegreesPerSecond, deltaTime, config);
                 case ShipMovementStyle.BreakOffOnClosestApproach:
@@ -426,27 +428,23 @@ namespace NavalMOBA.Common
             ShipMovementConfig config,
             Vector3 targetDir,
             float currentDistance,
-            float deltaTime)
-        {
+            float deltaTime) {
             float currentAngleToTarget = Vector3.Angle(HeadingToForward(state.HeadingDegrees), targetDir);
-            if (!state.HasInitiatedTurn && currentAngleToTarget < state.InitialAngleToWaypoint - 10f)
-            {
+
+            if (!state.HasInitiatedTurn && currentAngleToTarget < state.InitialAngleToWaypoint - 10f) {
                 state.HasInitiatedTurn = true;
             }
 
-            if (!state.IsRoughlyFacing && currentDistance < state.InitialDistanceToWaypoint - 2f)
-            {
+            if (!state.IsRoughlyFacing && currentDistance < state.InitialDistanceToWaypoint - 2f) {
                 state.IsRoughlyFacing = true;
             }
 
             if (state.HasInitiatedTurn && state.IsRoughlyFacing && state.HasApproachedWaypoint
-                && currentDistance > state.ClosestDistanceToWaypoint + 0.5f)
-            {
+                && currentDistance > state.ClosestDistanceToWaypoint + 0.5f) {
                 return ClearWaypoint(state);
             }
 
-            if (!state.HasApproachedWaypoint && currentDistance <= state.ClosestDistanceToWaypoint + 1f)
-            {
+            if (!state.HasApproachedWaypoint && currentDistance <= state.ClosestDistanceToWaypoint + 1f) {
                 state.HasApproachedWaypoint = true;
             }
 
@@ -458,51 +456,44 @@ namespace NavalMOBA.Common
             ShipMovementConfig config,
             Vector3 targetDir,
             float currentDistance,
-            float deltaTime)
-        {
+            float deltaTime) {
             Vector3 forward = HeadingToForward(state.HeadingDegrees);
             float currentAngleToTarget = Vector3.Angle(forward, targetDir);
 
             if (!state.HasInitiatedTurn
                 && ((currentAngleToTarget < state.InitialAngleToWaypoint - 10f && state.InitialAngleToWaypoint >= 30f)
-                    || (state.InitialAngleToWaypoint < 30f && currentAngleToTarget < state.InitialAngleToWaypoint - 3f)))
-            {
+                    || (state.InitialAngleToWaypoint < 30f &&
+                        currentAngleToTarget < state.InitialAngleToWaypoint - 3f))) {
                 state.HasInitiatedTurn = true;
             }
 
-            if (!state.IsRoughlyFacing && currentDistance < state.InitialDistanceToWaypoint - 2f)
-            {
+            if (!state.IsRoughlyFacing && currentDistance < state.InitialDistanceToWaypoint - 2f) {
                 state.IsRoughlyFacing = true;
             }
 
-            if (state.IsRoughlyFacing && !state.HasReachedTangentialBearing)
-            {
+            if (state.IsRoughlyFacing && !state.HasReachedTangentialBearing) {
                 Vector3 normalizedTargetDir = targetDir.normalized;
                 Vector3 normalizedForward = forward.normalized;
                 float dotProduct = Vector3.Dot(normalizedForward, normalizedTargetDir);
 
                 if (Mathf.Abs(dotProduct) < 0.3f
-                    && (currentDistance < state.InitialDistanceToWaypoint * 0.7f || state.InitialDistanceToWaypoint <= 75f))
-                {
+                    && (currentDistance < state.InitialDistanceToWaypoint * 0.7f ||
+                        state.InitialDistanceToWaypoint <= 75f)) {
                     state.HasReachedTangentialBearing = true;
                 }
             }
 
-            if (state.HasReachedTangentialBearing && !state.IsMovingAwayAfterTangential)
-            {
-                if (currentDistance > state.ClosestDistanceToWaypoint + 1f)
-                {
+            if (state.HasReachedTangentialBearing && !state.IsMovingAwayAfterTangential) {
+                if (currentDistance > state.ClosestDistanceToWaypoint + 1f) {
                     state.IsMovingAwayAfterTangential = true;
                 }
             }
 
-            if (state.IsRoughlyFacing && state.HasReachedTangentialBearing && state.IsMovingAwayAfterTangential)
-            {
+            if (state.IsRoughlyFacing && state.HasReachedTangentialBearing && state.IsMovingAwayAfterTangential) {
                 return ClearWaypoint(state);
             }
 
-            if (currentDistance < state.ClosestDistanceToWaypoint)
-            {
+            if (currentDistance < state.ClosestDistanceToWaypoint) {
                 state.ClosestDistanceToWaypoint = currentDistance;
             }
 
@@ -513,52 +504,51 @@ namespace NavalMOBA.Common
             ShipMovementState state,
             ShipMovementConfig config,
             Vector3 targetDir,
-            float deltaTime)
-        {
+            float deltaTime) {
             float acceleration = config.accelerationKnots * ShipMovementConfig.KnotsToMetersPerSecond;
             float angleToTarget = Vector3.Angle(HeadingToForward(state.HeadingDegrees), targetDir);
 
-            if (state.CurrentWaypointAnalysis != null && state.CurrentWaypointAnalysis.willRequireAutoThrottling)
-            {
-                if (!state.IsAutoThrottling && angleToTarget > 30f)
-                {
+            if (state.CurrentWaypointAnalysis != null && state.CurrentWaypointAnalysis.willRequireAutoThrottling) {
+                if (!state.IsAutoThrottling && angleToTarget > 30f) {
                     state.OriginalThrottleBeforeThrottling = state.CurrentThrottle;
                     state.IsAutoThrottling = true;
                 }
 
-                if (state.IsAutoThrottling)
-                {
-                    float targetThrottle = state.OriginalThrottleBeforeThrottling * (1f - state.CurrentWaypointAnalysis.recommendedThrottleReduction);
-                    state.CurrentThrottle = Mathf.MoveTowards(state.CurrentThrottle, targetThrottle, acceleration * deltaTime);
+                if (state.IsAutoThrottling) {
+                    float targetThrottle = state.OriginalThrottleBeforeThrottling *
+                                           (1f - state.CurrentWaypointAnalysis.recommendedThrottleReduction);
 
-                    if (angleToTarget < 15f)
-                    {
+                    state.CurrentThrottle =
+                        Mathf.MoveTowards(state.CurrentThrottle, targetThrottle, acceleration * deltaTime);
+
+                    if (angleToTarget < 15f) {
                         state.IsAutoThrottling = false;
                     }
                 }
             }
-            else
-            {
-                if (angleToTarget > 45f && state.CurrentSpeed > 5f && !state.IsAutoThrottling)
-                {
+            else {
+                if (angleToTarget > 45f && state.CurrentSpeed > 5f && !state.IsAutoThrottling) {
                     state.OriginalThrottleBeforeThrottling = state.CurrentThrottle;
                     state.IsAutoThrottling = true;
                 }
 
-                if (state.IsAutoThrottling)
-                {
+                if (state.IsAutoThrottling) {
                     float throttleReduction = Mathf.Clamp01(angleToTarget / 90f);
                     float targetThrottle = state.OriginalThrottleBeforeThrottling * (1f - throttleReduction * 0.7f);
-                    state.CurrentThrottle = Mathf.MoveTowards(state.CurrentThrottle, targetThrottle, acceleration * deltaTime);
 
-                    if (angleToTarget < 20f)
-                    {
+                    state.CurrentThrottle =
+                        Mathf.MoveTowards(state.CurrentThrottle, targetThrottle, acceleration * deltaTime);
+
+                    if (angleToTarget < 20f) {
                         state.IsAutoThrottling = false;
                     }
                 }
             }
 
-            float adjustedTurnRate = state.IsAutoThrottling ? state.CurrentTurnRateDegreesPerSecond * 1.5f : state.CurrentTurnRateDegreesPerSecond;
+            float adjustedTurnRate = state.IsAutoThrottling
+                ? state.CurrentTurnRateDegreesPerSecond * 1.5f
+                : state.CurrentTurnRateDegreesPerSecond;
+
             return PerformTurn(state, targetDir, adjustedTurnRate, deltaTime, config);
         }
 
@@ -567,32 +557,29 @@ namespace NavalMOBA.Common
             Vector3 targetDir,
             float turnRate,
             float deltaTime,
-            ShipMovementConfig config)
-        {
+            ShipMovementConfig config) {
             // A rudder needs water flowing over it. This gate is unconditional: it used to be
             // skipped whenever useRealisticTurning was off, which let a ship pirouette at a
             // dead stop. Turning off the realistic turn curve should flatten the rate, not
             // repeal the need for way on.
-            if (Mathf.Abs(state.CurrentSpeed) >= config.minimumSpeedForTurning)
-            {
-                if (targetDir.sqrMagnitude > 0.0001f)
-                {
+            if (Mathf.Abs(state.CurrentSpeed) >= config.minimumSpeedForTurning) {
+                if (targetDir.sqrMagnitude > 0.0001f) {
                     float targetHeading = Mathf.Atan2(targetDir.x, targetDir.z) * Mathf.Rad2Deg;
-                    state.HeadingDegrees = Mathf.MoveTowardsAngle(state.HeadingDegrees, targetHeading, turnRate * deltaTime);
+
+                    state.HeadingDegrees =
+                        Mathf.MoveTowardsAngle(state.HeadingDegrees, targetHeading, turnRate * deltaTime);
                 }
             }
 
             return state;
         }
 
-        private static ShipMovementState ClearWaypoint(ShipMovementState state)
-        {
+        private static ShipMovementState ClearWaypoint(ShipMovementState state) {
             state.HasWaypoint = false;
             state.WaypointPosition = Vector3.zero;
             state.CurrentWaypointAnalysis = null;
 
-            if (state.IsAutoThrottling)
-            {
+            if (state.IsAutoThrottling) {
                 state.CurrentThrottle = state.OriginalThrottleBeforeThrottling;
                 state.IsAutoThrottling = false;
             }

@@ -8,9 +8,6 @@ namespace NavalMOBA.Common.SODefs
         UnitedStates,
         UnitedKingdom,
         Germany,
-        Japan,
-        France,
-        Italy,
-        SovietUnion
+        Japan
     }
 }

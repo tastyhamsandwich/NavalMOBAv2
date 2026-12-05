@@ -15,6 +15,9 @@ namespace NavalMOBA.Common
         public float CurrentThrottle;
         public bool AtMaxThrottle;
         public bool WaitingForSecondPress;
+        public bool ThrottleUpNeedsRelease;
+        public bool ThrottleDownNeedsRelease;
+        public float EepThrottleRecoveryRemaining;
         public bool EepActive;
         public bool EepOnCooldown;
         public float EepDurationRemaining;

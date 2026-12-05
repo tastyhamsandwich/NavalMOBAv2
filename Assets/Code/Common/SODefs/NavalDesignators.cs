@@ -31,9 +31,9 @@ namespace NavalMOBA.Common.SODefs
                 case Nation.UnitedKingdom: return "RN";
                 case Nation.Germany: return "KM";
                 case Nation.Japan: return "IJN";
-                case Nation.France: return "MN";
-                case Nation.Italy: return "RM";
-                case Nation.SovietUnion: return "VMF";
+                //case Nation.France: return "MN";
+                //case Nation.Italy: return "RM";
+                //case Nation.SovietUnion: return "VMF";
                 default: return nation.ToString();
             }
         }
