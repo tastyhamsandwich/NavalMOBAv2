@@ -1,8 +1,9 @@
 {
     "name": "NavalMOBA.Editor",
-    "rootNamespace": "NavalMOBA.EditorTools",
+    "rootNamespace": "NavalMOBA.Editor",
     "references": [
         "NavalMOBA.Common",
+        "NavalMOBA.Client",
         "Bezi.Editor"
     ],
     "includePlatforms": [

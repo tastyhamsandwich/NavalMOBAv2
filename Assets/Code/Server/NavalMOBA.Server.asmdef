@@ -1,6 +1,6 @@
 {
     "name": "NavalMOBA.Server",
-    "rootNamespace": "",
+    "rootNamespace": "NavalMOBA.Server",
     "references": [
         "GUID:7c954f9242830e049b0b2708156c34bd"
     ],
